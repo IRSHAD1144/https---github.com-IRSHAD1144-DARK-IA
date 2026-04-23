@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - DARK IA</title>
+    <style>
+:root{
+--bg:#000000;
+--panel:#0f0f10;
+--border:#1f1f22;
+--text:#e6d3a3;
+--subtext:#a89a6b;
+--gold:#d4af37;
+--gold-soft:#f5d97b;
+--danger:#c1121f;
+}
+
+body{
+    margin:0;
+    block-size:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:radial-gradient(circle at center,#0a0a0a 0%,#000000 70%);
+    font-family:'Poppins',sans-serif;
+    color:var(--text);
+}
+
+
+.container{
+    background:rgba(15,15,16,.85);
+    backdrop-filter:blur(12px);
+    padding:35px;
+    border-radius:16px;
+    inline-size:320px;
+    text-align:center;
+    border:2px solid var(--gold);
+    box-shadow:0 0 40px rgba(212,175,55,.08);
+}
+
+/* title */
+h2{
+    color:var(--gold);
+    letter-spacing:2px;
+    margin-block-end:20px;
+}
+
+.rohmbus{
+    position:fixed;
+    inset-block-start:50%;
+    inset-inline-start:50%;
+    inline-size:520px;
+    block-size:520px;
+    transform:translate(-50%,-50%) rotate(45deg);
+    border:3px solid var(--gold);
+    animation:rotate 10s linear infinite;
+    z-index:-1;
+}
+@keyframes rotate{
+    from{transform:translate(-50%,-50%) rotate(0deg);}
+    to{transform:translate(-50%,-50%) rotate(360deg);}
+}
+
+.rohmbus2{
+     position:fixed;
+    inset-block-start:50%;
+    inset-inline-start:50%;
+    inline-size:500px;
+    block-size:500px;
+    transform:translate(-50%,-50%) rotate(45deg);
+    border:3px solid var(--gold);
+    animation:rotate 10s linear infinite;
+    z-index:-1;
+
+}
+
+@keyframes rotate{
+    from{transform:translate(-50%,-50%) rotate(0deg);}
+    to{transform:translate(-50%,-50%) rotate(360deg);}
+}
+
+input{
+    inline-size:100%;
+    padding:12px;
+    margin:12px 0;
+    background:#0a0a0a;
+    border:1px solid var(--border);
+    border-radius:8px;
+    color:var(--text);
+    transition:.25s;
+}
+
+input::placeholder{
+    color:var(--subtext);
+}
+
+input:focus{
+    outline:none;
+    border-color:var(--gold);
+    box-shadow:0 0 0 2px rgba(212,175,55,.15);
+}
+
+button{
+    inline-size:100%;
+    padding:12px;
+    margin-block-start:10px;
+    background:transparent;
+    border:1px solid var(--gold);
+    color:var(--gold);
+    border-radius:8px;
+    cursor:pointer;
+    transition:.25s;
+    font-weight:600;
+    letter-spacing:.5px;
+}
+
+button:hover{
+    background:var(--gold);
+    color:black;
+}
+
+/* secondary links */
+a{
+    color:var(--subtext);
+    text-decoration:none;
+}
+
+a:hover{
+    color:var(--gold-soft);
+}
+
+/* signup section */
+.container2 p{
+    margin-block-start:15px;
+    color:var(--subtext);
+}
+
+/* errors */
+.username,.password{
+    color:var(--danger);
+    font-size:13px;
+    text-align:start;
+}
+.nav-btn {
+    color: var(--gold);
+    background-color: #0f0f10;
+    box-shadow: 0 0 10px var(--gold);
+    padding: 15px 20px;
+    border-radius: 10px;
+    font-size: 15px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.nav-btn:hover {
+    transform: scale(1.1);
+}
+
+    </style>
+</head>
+
+<body>|
+    <div class="nav-buttons">
+        <button class="nav-btn" onclick="window.history.back()"> &#11013;</button>
+    
+        <button class="nav-btn" onclick="window.history.forward()">&#10145;</button>
+    </div>
+       <div class="rohmbus"> <div class="rohmbus2"></div></div>
+    <div class="container">
+        <h2>LOGIN</h2>
+        <form id="loginForm" action="login.php" method="POST">
+            <input type="text" name="username" placeholder="Username">
+            <div class="username" id="username-error"></div>
+            <input type="password" name="password" placeholder="Password">
+            <div class="password" id="password-error"></div>
+            <a href="forget password.html" style="color: red; text-decoration: none;">Forgot Password?</a><br>
+            <a href="dark ia.html"><button type="submit" class="btn">Login</button></a>
+
+     <div class="container2">
+        <p style="color: red; margin-block-start: 10px;">Don't have an account? <a href="signup.html" style="color: red; text-decoration: none;">Sign Up</a></p>
+        <button  onclick="window.location.href='signup.html'" class="social-btn">
+         signup
+        </button>
+     </div>
+        </form>
+    </div>
+  <script>
+    const form = document.getElementById('loginForm');
+
+    form.addEventListener('submit', function (e) {
+
+        let valid = true;
+
+        const username = form.username.value.trim();
+        const password = form.password.value.trim();
+
+        document.getElementById('username-error').textContent = '';
+        document.getElementById('password-error').textContent = '';
+
+        if (username === '') {
+            document.getElementById('username-error').textContent = 'Username is required';
+            valid = false;
+        }
+
+        if (password === '') {
+            document.getElementById('password-error').textContent = 'Password is required';
+            valid = false;
+        }
+
+        if (!valid) {
+            e.preventDefault(); // only stop submit if empty
+        }
+    });
+</script>
+
+    
+
+</body>
+
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About DARK IA</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Segoe UI, Arial, sans-serif;
+        }
+
+        body {
+            background: #0b0b0f;
+            color: #e8e8e8;
+            min-block-size: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at 30% 20%, #151525, #07070c 60%);
+        }
+
+        .container {
+            max-inline-size: 900px;
+            padding: 40px 50px;
+            background: rgba(20, 20, 35, 0.6);
+            backdrop-filter: blur(12px);
+            border-radius: 20px;
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.7),
+                0 0 80px rgba(80, 0, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+        }
+
+        .container::before {
+            position: absolute;
+            inset: 0;
+            border-radius: 20px;
+            padding: 1px;
+            background: linear-gradient(120deg, #7b2cff, #00d4ff, #7b2cff);
+            mask-composite: exclude;
+            opacity: 0.35;
+        }
+
+        h1 {
+            font-size: 42px;
+            margin-block-end: 20px;
+            letter-spacing: 2px;
+            color: linear-gradient(90deg, #9d5cff, #00e0ff);
+        }
+
+        p {
+            line-height: 1.8;
+            margin-block-end: 18px;
+            font-size: 17px;
+            color: #d6d6e5;
+        }
+
+        .highlight {
+            color: #00e0ff;
+            font-weight: 600;
+        }
+
+        .footer {
+            margin-block-start: 25px;
+            padding-block-start: 20px;
+            border-block-start: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        .glow {
+            position: absolute;
+            inline-size: 220px;
+            block-size: 220px;
+            background: radial-gradient(circle, #6f3cff55, transparent 70%);
+            filter: blur(40px);
+            z-index: -1;
+        }
+
+        .glow.one {
+            inset-block-start: -60px;
+            inset-inline-start: -60px
+        }
+
+        .glow.two {
+            inset-block-end: -80px;
+            inset-inline-end: -60px;
+            background: radial-gradient(circle, #00d4ff55, transparent 70%)
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            margin-block-start: 20px;
+            background: linear-gradient(90deg, #7b2cff, #00d4ff);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(123, 44, 255, 0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px rgba(0, 224, 255, 0.6);
+        }
+        .nav-btn {
+    color: var(--gold);
+    background-color: #0f0f10;
+    box-shadow: 0 0 10px var(--gold);
+    padding: 15px 20px;
+    border-radius: 10px;
+    font-size: 15px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.nav-btn:hover {
+    transform: scale(1.1);
+}
+    </style>
+</head>
+
+<body>
+<div class="nav-buttons">
+    <button class="nav-btn" onclick="window.history.back()"> &#11013;</button>
+
+    <button class="nav-btn" onclick="window.history.forward()">&#10145;</button>
+</div>
+    <div class="container">
+        <div class="glow one"></div>
+        <div class="glow two"></div>
+
+        <h1>About DARK IA</h1>
+
+        <p>
+            <span class="highlight">DARK IA (Dark Information Architecture)</span> is an awareness initiative focused on
+            identifying and explaining manipulative design practices used in modern websites and applications. Many
+            digital platforms are structured in a way that intentionally confuses users or pushes them toward unwanted
+            actions.
+        </p>
+
+        <p>
+            We believe technology should empower users, not mislead them. DARK IA highlights issues such as hidden
+            cancellation options, pre-selected consent boxes, forced subscriptions, and confusing navigation structures.
+            By understanding these patterns, users can make informed decisions and developers can build more transparent
+            systems.
+        </p>
+
+        <p>
+            Our mission is to encourage fair, accessible, and user-friendly digital experiences. Through awareness,
+            guidelines, and examples of ethical UI/UX design, DARK IA supports the creation of trustworthy platforms
+            that respect user choice and privacy.
+        </p>
+
+        <p>
+            Join us in promoting ethical technology and building a safer digital environment for everyone.
+        </p>
+        <p style="color: gold;">FOUNDER : SHAIK IRSHAD</p>
+        <P style="color: gold;">CO-FOUNDER : ANJANI KUMAR</P>
+        <P style="color: gold;">CO-FOUNDER : CH.BLESSY SAHITHI</P>
+        <a href="dark ia.html"><button class="btn">DARK IA</button></a>
+        <div class="footer">© 2026 DARK IA • Ethical Design Initiative</div>
+
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>settings</title>
+    <style>
+        :root {
+            --bg-color: #111;
+            --border-color: #f5bc01;
+            --text-color: gold
+        }
+
+        body {
+            background: var(--bg-color);
+            color: var(--text-color);
+        }
+
+        .container {
+            border-radius: 25px;
+            border-color: var(--border-color) 2px solid;
+            block-size: 100px;
+            inline-size: 250px;
+        }
+
+        .button {
+            block-size: 25px;
+            inline-size: 25px;
+            border-radius: 10px;
+            border-color: var(--border-color);
+        }
+
+        .light-white {
+            background: #FFFFFF;
+            color: black;
+        }
+
+        .light-blue {
+            background: #85cce4;
+        }
+
+        .light-green {
+            background: #90EE90;
+        }
+
+        .light-purple {
+            background: #b4b4f4;
+        }
+
+        .light-rose {
+            background: #FFE4E1;
+        }
+
+        /*dark colors*/
+        .dark-rosegold {
+            background: #B76E79;
+        }
+
+        .dark-blue {
+            background: linear-gradient(#0a1929, #42a5f5);
+            color: #E0F0FF;
+        }
+
+        .orange {
+            background: orange;
+
+        }
+
+        .dark-rose {
+            background: rgb(223, 65, 65);
+        }
+
+        .dark-pink {
+            background: pink;
+
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>light colors</h2>
+        <button class="button light-white" onclick="changeTheme('white')"></button>
+        <button class="button light-blue" onclick="changeTheme('#85cce4')"></button>
+        <button class="button light-green" onclick="changeTheme('#b4b4f4')"></button>
+        <button class="button light-purple" onclick="changeTheme('#E6E6FA')"></button>
+        <button class="button light-rose" onclick="changeTheme('#FFE4E1')"></button>
+    </div>
+    <div clas="conatiner">
+        <h2>Dark colors</h2>
+        <button class="button dark-rosegold" onclick="changeTheme('#B76E79')"></button>
+        <button class="button dark-blue" onclick="changeTheme('linear-gradient( #42a5f5)')"></button>
+        <button class="button orange" onclick="changeTheme('orange')"></button>
+        <button class="button dark-rose" onclick="changeTheme('rgb(223, 65, 65)')"></button>
+        <button class="button dark-pink" onclick="changeTheme('pink')"></button>
+    </div>
+    <script>
+        function changeTheme(color, textcolor) {
+            document.documentElement.style.setProperty('--bg-color', color);
+            document.documentElement.style.setProperty('--text-color', textcolor)
+        }
+    </script>
+</body>
+
+</html>

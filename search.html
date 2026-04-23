@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Search</title>
+    <style>
+        .nav-btn {
+    color: var(--gold);
+    background-color: #0f0f10;
+    box-shadow: 0 0 10px var(--gold);
+    padding: 15px 20px;
+    border-radius: 10px;
+    font-size: 15px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.nav-btn:hover {
+    transform: scale(1.1);
+}
+    </style>
+</head>
+
+<body style="background:#111; text-align:center; padding-block-start:100px;">
+    <div class="nav-buttons">
+        <button class="nav-btn" onclick="window.history.back()"> &#11013;</button>
+    
+        <button class="nav-btn" onclick="window.history.forward()">&#10145;</button>
+    </div>
+
+    <input type="search" id="searchInput" placeholder="Search..." style="padding:10px;">
+    <button onclick="performSearch()">Search</button>
+
+    <script>
+        function performSearch() {
+            const query = document.getElementById('searchInput').value;
+            if (query) {
+                window.location.href = "files.html?search=" + encodeURIComponent(query);
+            }
+        }
+    </script>
+
+</body>
+
+</html>

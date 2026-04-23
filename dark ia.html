@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<meta charset="UTF-8">
+<head>
+
+
+    <style>
+        :root {
+            --bg: #000000;
+            --panel: #0f0f10;
+            --border: #1f1f22;
+            --text: #e6d3a3;
+            --subtext: #a89a6b;
+            --gold: #d4af37;
+            --gold-soft: #f5d97b;
+            --danger: #c1121f;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background-color: var(--bg);
+            align-items: center;
+        }
+
+        .circle-wrapper {
+            position: relative;
+            inline-size: 450px;
+            block-size: 400px;
+            margin: 50px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .main-circle {
+            inline-size: 300px;
+            block-size: 300px;
+            background-image: url(god2.png);
+            background-size: cover;
+            box-shadow: 10px 0 10px var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #B91C1C;
+            font-weight: bold;
+            z-index: 5;
+        }
+
+        .btn {
+            position: absolute;
+            padding: 10px 25px;
+            border-radius: 25px;
+            border: none;
+            background-color: var(--panel);
+            color:var(--gold);
+            box-shadow: 0 0 5px var(--gold-soft);
+            cursor: pointer;
+            transition: transform 0.5s;
+        }
+
+        .btn:hover {
+            transform: scale(1.15);
+            box-shadow: 0 0 15px var(--gold);
+        }
+
+        .home {
+            inset-block-start: 0;
+            inset-inline-start: 50%;
+            transform: translate(-50%, 5%);
+        }
+
+        .signup {
+            inset-inline-end: 90%;
+            inset-block-start: 0;
+            transform: translate(6%, 300%);
+        }
+
+        .about {
+            inset-block-end: 0;
+            inset-inline-start: 50%;
+            transform: translate(50%, -5%);
+        }
+
+        .YOUR {
+            inset-inline-start: 0;
+            inset-block-start: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .settings {
+            inset-inline-end: 0;
+            inset-block-end: 15%;
+            transform: translate(50%, -150%);
+        }
+
+        .login {
+            inset-block-start: 0;
+            inset-inline-end: 75%;
+            transform: translate(5%, 150%);
+        }
+
+        .search {
+            inset-block-end: 0;
+            inset-inline-end: 0;
+            transform: translate(1%, -125%);
+        }
+        .nav-btn {
+    color: var(--gold);
+    background-color: #0f0f10;
+    box-shadow: 0 0 10px var(--gold);
+    padding: 15px 20px;
+    border-radius: 10px;
+    font-size: 15px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.nav-btn:hover {
+    transform: scale(1.1);
+}
+    </style>
+</head>
+
+<body>
+<div class="nav-buttons">
+    <button class="nav-btn" onclick="window.history.back()"> &#11013;</button>
+
+    <button class="nav-btn" onclick="window.history.forward()">&#10145;</button>
+</div>
+
+<div class="circle-wrapper">
+
+    <div class="gold-ring"></div>
+    <div class="gold-ring ring2"></div>
+
+    <div class="main-circle">
+        <span>DARK IA</span>
+    </div>
+
+        <div>
+            <a href="login ia.html"><button class="btn login">Login</button></a>
+            <a href="signup.html"><button class="btn signup">Signup</button></a>
+            <a href="about.html"><button class="btn about">about</button></a>
+            <a href="settings.html"><button class="btn settings">Settings</button></a>
+            <a href="HOME.HTML"><button class="btn home">Home</button></a>
+            <a href="SEARCH.HTML"><button class="btn search">Search</button></a>
+            <a href="files.html"><button class="btn YOUR FILES">FILES</button></a>
+        </div>
+    </div>
+
+</body>
+
+</html>

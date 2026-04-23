@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Files</title>
+
+    <style>
+        :root {
+            --gold: #FFD700;
+            --gold-soft: #FFD700AA;
+            --subtext: #888;
+            --danger: #FF4500;
+            --bg: #000000;
+        }
+
+        body {
+            background: var(--bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            block-size: 100vh;
+            font-family: Arial;
+            margin: 0;
+        }
+
+        .parent-container {
+            background: rgba(15, 15, 16, .88);
+            backdrop-filter: blur(12px);
+            inline-size: 320px;
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid var(--gold);
+            box-shadow: 0 0 40px rgba(212, 175, 55, .15);
+            position: relative;
+            z-index: 5;
+        }
+
+        h2 {
+            text-align: center;
+            margin-block-end: 15px;
+            color: var(--gold);
+        }
+
+        input {
+            margin: 10px 0;
+            padding: 10px;
+            border: 1px solid var(--gold);
+            background: var(--bg);
+            color: white;
+            inline-size: 100%;
+        }
+
+        input:focus {
+            outline: none;
+            box-shadow: 0 0 8px var(--gold-soft);
+        }
+
+        button {
+            inline-size: 100%;
+            padding: 10px;
+            border: 1px solid var(--gold);
+            background: transparent;
+            color: var(--gold);
+            cursor: pointer;
+            transition: 0.3s;
+            margin-block-start: 10px;
+        }
+
+        button:hover {
+            background: var(--gold);
+            color: black;
+            box-shadow: 0 0 10px var(--gold);
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(30, 50px);
+            gap: 15px;
+            position: fixed;
+            z-index: 1;
+        }
+
+        .rhombus {
+            inline-size: 45px;
+            block-size: 45px;
+            background: black;
+            border: 2px solid var(--gold);
+            transform: rotate(45deg);
+            animation: rotate 10s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .nav-buttons {
+    position: fixed;
+    inset-block-start: 20px;
+    inset-inline-start: 20px;
+    inset-inline-end: 20px;
+    display: flex;
+    justify-content: space-between;
+    z-index: 10;
+    color: gold;
+    padding: 10px 15px;
+    border: 1px solid gold;}
+
+    </style>
+</head>
+
+<body>
+
+    <div class="nav-buttons">
+        <button class="nav-btn" onclick="window.history.back()">⬅</button>
+        <button class="nav-btn" onclick="window.history.forward()">➡</button>
+    </div>
+
+    <div class="container" id="container"></div>
+
+    <div class="parent-container">
+        <h2>Upload File</h2>
+
+        <form action="upload.php" method="POST" enctype="multipart/form-data">
+            <input type="text" name="title" placeholder="File Title" required>
+            <input type="file" name="file" accept=".jpg,.png,.pdf,.docx" required>
+
+            <button type="submit">Upload</button>
+        </form>
+
+        <p id="status"></p>
+
+       
+        <a href="files .html">
+            <button type="button">View Uploaded Files</button>
+        </a>
+    </div>
+
+    <script>
+        // Background animation
+        const container = document.querySelector(".container");
+        for (let i = 0; i < 120; i++) {
+            const div = document.createElement("div");
+            div.classList.add("rhombus");
+            container.appendChild(div);
+        }
+
+        // Show selected file name
+        const fileInput = document.querySelector('input[type="file"]');
+        const status = document.getElementById("status");
+
+        fileInput.addEventListener("change", () => {
+            if (fileInput.files.length > 0) {
+                status.textContent = "Selected: " + fileInput.files[0].name;
+            }
+        });
+    </script>
+
+</body>
+</html>

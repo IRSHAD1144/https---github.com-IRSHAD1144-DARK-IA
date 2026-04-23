@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Search</title>
+
+    <style>
+        body {
+            margin: 0;
+            block-size: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #121212;
+            overflow: hidden;
+        }
+
+        .movie-box {
+            border: 1px solid #1A0F0F;
+            padding: 20px;
+            color: #facc15;
+            max-inline-size: 500px;
+            background-color: #121212;
+            border-radius: 8px;
+            box-shadow: 0 0 15px #121212;
+            z-index: 10;
+        }
+
+        input {
+            inline-size: 70%;
+            padding: 8px;
+        }
+
+        button {
+            padding: 8px 12px;
+            cursor: pointer;
+        }
+
+        .rhombus1, .rhombus2, .rhombus3 {
+            position: absolute;
+            inset-block-start: 50%;
+            inset-inline-start: 50%;
+            transform: translate(-50%, -50%) rotate(45deg);
+            z-index: -1;
+            animation: rotate 15s linear infinite;
+        }
+
+        .rhombus1 { block-size: 725px; inline-size: 750px; border: 2px solid #facc15; }
+        .rhombus2 { block-size: 700px; inline-size: 700px; border: 2px solid #facc15; }
+        .rhombus3 { block-size: 675px; inline-size: 675px; border: 2px solid #facc15; }
+
+        @keyframes rotate {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        img {
+            inline-size: 100%;
+            margin-block-start: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="rhombus1">
+        <div class="rhombus2">
+            <div class="rhombus3"></div>
+        </div>
+    </div>
+
+    <div class="movie-box">
+        <h1>Movie Details</h1>
+
+        <input type="text" id="movieInput" placeholder="Enter Movie Name">
+        <button onclick="handleSearch()">Search Movie</button>
+
+        <div id="movieC">
+            <mark>Details:</mark>
+        </div>
+    </div>
+
+    <script>
+        async function getMovie(movieName) {
+
+            let url = `http://www.omdbapi.com/?t=${movieName}&apikey=1e275b43`;
+
+            try {
+                let response = await fetch(url);
+                let data = await response.json();
+
+                const movieContainer = document.getElementById("movieC");
+
+                if (data.Response === "True") {
+
+                    movieContainer.innerHTML = `
+                        <h2>${data.Title}</h2>
+                        <p><b>Year:</b> ${data.Year}</p>
+                        <p><b>Plot:</b> ${data.Plot}</p>
+                        <img src="${data.Poster}">
+                    `;
+
+                } else {
+                    movieContainer.innerHTML = "<p>❌ Movie Not Found</p>";
+                }
+
+            } catch (error) {
+                console.log("Error Fetching Movie", error);
+            }
+        }
+
+        function handleSearch() {
+            const movieName = document.getElementById("movieInput").value;
+
+            if (movieName.trim() !== "") {
+                getMovie(movieName);
+            } else {
+                alert("Please enter a movie name");
+            }
+        }
+    </script>
+
+</body>
+</html>

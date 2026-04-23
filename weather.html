@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weather App</title>
+
+<style>
+body {
+    block-size: 100vh;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #f3f4f6;
+}
+
+/* Logo */
+.logo {
+    inline-size: 200px;
+    margin-block-end: 20px;
+    border-radius: 25px;
+}
+
+/* Main box */
+.ir {
+    block-size: 500px;
+    inline-size: 500px;
+    background: #f3f4f6;
+    border-radius: 25%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid #34d399;
+    flex-direction: column;
+}
+
+/* Button */
+.button1 {
+    padding: 10px 18px;
+    background: #f87171;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+/* Input */
+input {
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+}
+
+/* Rotating background */
+.rhombus1, .rhombus2, .rhombus3, .rhombus4, .rhombus5, .rhombus6 {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    transform: translate(-50%, -50%) rotate(45deg);
+    z-index: -1;
+    animation: rotate 15s linear infinite;
+}
+
+.rhombus1 { block-size: 725px; inline-size:750px; border:2px solid#facc15;}
+.rhombus2 { block-size: 700px; inline-size:700px; border:2px solid #facc15;}
+.rhombus3 { block-size: 675px; inline-size:675px; border:2px solid #facc15;}
+.rhombus4 { block-size: 650px; inline-size:650px; border:2px solid #facc15;}
+.rhombus5 { block-size: 625px; inline-size:625px; border:2px solid #facc15;}
+.rhombus6 { block-size: 600px; inline-size:600px; border:2px solid #facc15;}
+
+@keyframes rotate {
+    from { transform: translate(-50%,-50%) rotate(0deg); }
+    to { transform: translate(-50%,-50%) rotate(360deg); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background -->
+<div class="rhombus1">
+    <div class="rhombus2">
+        <div class="rhombus3">
+            <div class="rhombus4">
+                <div class="rhombus5">
+                    <div class="rhombus6"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="ir">
+    <header>
+    <img src="weatherlogo.png" alt="Logo" class="logo">
+</header>
+    <h1>🌤 Weather</h1>
+
+    <input type="text" id="cityInput" placeholder="Enter City Name">
+    <br><br>
+
+    <button onclick="handleSearch()" class="button1">Search</button>
+
+    <div id="weatherC">
+        <mark>Details:</mark>
+    </div>
+</div>
+
+<script>
+async function getWeather(city) {
+
+   let url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&lat=16.3067&lon=80.4365&appid=9ff2ad853d8d6a4e2c7663674494c589&units=metric`;
+
+    try {
+        let response = await fetch(url);
+        let data = await response.json();
+
+        if (data.cod === 200) {
+
+            const container = document.getElementById("weatherC");
+
+            container.innerHTML = `
+                <h2>${data.name}</h2>
+                <p><b>Temperature:</b> ${data.main.temp} °C</p>
+                <p><b>Weather:</b> ${data.weather[0].description}</p>
+                <p><b>Humidity:</b> ${data.main.humidity}%</p>
+                <p><b>Wind:</b> ${data.wind.speed} m/s</p>
+            `;
+
+        } else {
+            alert("City not found");
+        }
+
+    } catch (error) {
+        console.log("Error:", error);
+    }
+}
+
+function handleSearch() {
+    const city = document.getElementById("cityInput").value;
+
+    if (city) {
+        getWeather(city);
+    } else {
+        alert("Please enter city name");
+    }
+}
+
+/* Enter key support */
+document.getElementById("cityInput").addEventListener("keypress", function(e) {
+    if (e.key === "Enter") {
+        handleSearch();
+    }
+});
+</script>
+
+</body>
+</html>

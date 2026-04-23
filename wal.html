@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* ===== COLORS ===== */
+        :root {
+            --bg: #000000;
+            --panel: #0f0f10;
+            --border: #1f1f22;
+            --text: #e6d3a3;
+            --subtext: #a89a6b;
+            --gold: #d4af37;
+            --gold-soft: #f5d97b;
+            --danger: #c1121f;
+        }
+
+        /* ===== BODY ===== */
+        body {
+            margin: 0;
+            min-block-size: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at center, #0a0a0a 0%, #000000 80%);
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+        }
+
+        /* ===== RHOMBUS GRID ===== */
+        .container {
+            display: grid;
+            grid-template-columns: repeat(35, 50px);
+            gap: 15px;
+            position: fixed;
+        }
+
+        .rhombus {
+            inline-size: 45px;
+            block-size: 45px;
+            background:black;
+            border: 2px solid var(--gold);
+            transform: rotate(45deg);
+             animation:rotate 10s linear infinite;
+        
+        }
+        @keyframes rotate {
+            0% {
+                transform: rotate(45deg);
+            }
+            100% {
+                transform: rotate(405deg);
+            }
+        }
+
+         
+     
+        /* ===== LOGIN CARD ===== */
+        .overlay {
+            background: rgba(15, 15, 16, .88);
+            backdrop-filter: blur(12px);
+            position: absolute;
+            inset-block-start: 50%;
+            inset-inline-start: 50%;
+            transform: translate(-50%, -50%);
+            inline-size: 320px;
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            box-shadow: 0 0 40px rgba(212, 175, 55, .15);
+            z-index: 5;
+        }
+
+        /* title */
+        h1 {
+            color: var(--gold);
+            text-align: center;
+            margin-block-end: 20px;
+            letter-spacing: 2px;
+        }
+
+        /* labels */
+        label {
+            color: var(--subtext);
+            font-size: 14px;
+        }
+
+        /* inputs */
+        input {
+            inline-size: 100%;
+            padding: 12px;
+            margin: 8px 0 15px;
+            background: #0a0a0a;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 2px rgba(212, 175, 55, .15);
+        }
+
+        /* button */
+        button {
+            inline-size: 100%;
+            padding: 12px;
+            margin-block-start: 10px;
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: .25s;
+        }
+
+        button:hover {
+            background: var(--gold);
+            color: black;
+        }
+
+        /* link */
+        a {
+            color: var(--subtext);
+            text-decoration: none;
+            display: block;
+            text-align: center;
+            margin-block-start: 12px;
+        }
+
+        a:hover {
+            color: var(--gold-soft);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container" id="container"> <div class="container2" id="container2"></div></div>
+
+    <div class="overlay">
+        <h1>DARK IA</h1>
+
+        <label>Username</label>
+        <input type="text" placeholder="Enter username" required>
+
+        <label>Password</label>
+        <input type="password" placeholder="Enter password" required>
+
+        <button>Login</button>
+
+        <a href="forgot-password.html">Forgot password?</a>
+    </div>
+
+    <script>
+        const container = document.getElementById("container");
+        for (let i = 0; i < 500; i++) {
+            const div = document.createElement("div");
+            div.classList.add("rhombus");
+            container.appendChild(div);
+        }
+         
+    </script>
+
+</body>
+
+</html>
